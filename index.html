@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Natal & Tahun Baru</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-gold: #ffd700;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Deep Night Gradient */
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Canvas untuk efek salju */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card */
+        .christmas-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            z-index: 10;
+            position: relative;
+            animation: cardEntrance 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .card-decoration {
+            font-size: 4rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .recipient-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .message-box {
+            min-height: 100px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .message-box.fade-out {
+            opacity: 0;
+        }
+
+        .btn-wish {
+            background: linear-gradient(45deg, #d4af37, #f7ef8a);
+            color: #2c3e50;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-wish:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(45deg, #f7ef8a, #d4af37);
+            color: #2c3e50;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .music-waves {
+            display: none; /* Hidden by default */
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: ripple 1.5s infinite linear;
+        }
+
+        .music-control.playing .music-waves {
+            display: block;
+        }
+
+        /* Animations */
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 576px) {
+            h1 { font-size: 2.8rem; }
+            .christmas-card { padding: 2rem 1.5rem; width: 95%; }
+            .btn-wish { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="christmas-card">
+        <div class="card-decoration">
+            <i class="bi bi-tree-fill"></i>
+        </div>
+        
+        <h1>Merry Christmas</h1>
+        
+        <div class="recipient-box">
+            Untuk: <span id="recipient-name" class="fw-bold">Teman</span>
+        </div>
+
+        <div id="greeting-text" class="message-box">
+            Semoga keajaiban Natal mengisi hatimu dengan kehangatan dan kebahagiaan. Selamat merayakan momen indah ini bersama orang-orang tercinta.
+        </div>
+
+        <button class="btn btn-wish" onclick="changeGreeting()">
+            <i class="bi bi-stars me-2"></i> Ucapan Baru
+        </button>
+    </div>
+
+    <div class="music-control" id="music-btn" onclick="toggleMusic()">
+        <div class="music-waves"></div>
+        <i class="bi bi-play-fill" id="music-icon" style="font-size: 1.5rem;"></i>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=christmas-background-music-12497.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // --- 1. KONFIGURASI NAMA PENERIMA (URL PARAM) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nama = urlParams.get('nama');
+            
+            if (nama) {
+                // Sanitize input sederhana untuk keamanan
+                const cleanName = nama.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                document.getElementById('recipient-name').textContent = cleanName;
+                document.title = `Ucapan Natal untuk ${cleanName}`;
+            }
+        });
+
+        // --- 2. SISTEM UCAPAN ACAK ---
+        const greetings = [
+            "Semoga damai dan sukacita Natal menyertai langkahmu hari ini dan sepanjang tahun baru yang akan datang.",
+            "Di musim yang penuh berkah ini, semoga hatimu dipenuhi dengan kasih sayang, kedamaian, dan harapan baru.",
+            "Selamat Natal! Semoga cahaya Natal menerangi jalanmu menuju kesuksesan dan kebahagiaan yang abadi.",
+            "Semoga kehangatan Natal membawa kedamaian bagi keluargamu dan tahun baru membawa rezeki yang melimpah.",
+            "Biarlah semangat Natal mengingatkan kita bahwa cinta adalah hadiah terbesar dari semuanya. Selamat berlibur!",
+            "Hadiah terbaik Natal bukanlah barang mewah, melainkan kebersamaan dengan orang-orang yang kita cintai.",
+            "Semoga harimu bersinar terang seperti lampu Natal dan hatimu sehangat perapian di musim dingin."
+        ];
+
+        function changeGreeting() {
+            const textElement = document.getElementById('greeting-text');
+            const btn = document.querySelector('.btn-wish');
+            
+            // Efek fade out
+            textElement.classList.add('fade-out');
+            
+            // Putar icon sedikit
+            btn.querySelector('i').style.transform = 'rotate(180deg)';
+            setTimeout(() => btn.querySelector('i').style.transform = 'rotate(0deg)', 500);
+
+            setTimeout(() => {
+                // Ganti teks secara acak (pastikan tidak sama dengan sebelumnya)
+                let newIndex;
+                do {
+                    newIndex = Math.floor(Math.random() * greetings.length);
+                } while (greetings[newIndex] === textElement.textContent);
+                
+                textElement.textContent = greetings[newIndex];
+                
+                // Efek fade in
+                textElement.classList.remove('fade-out');
+            }, 500);
+        }
+
+        // --- 3. SISTEM MUSIK ---
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.remove('bi-pause-fill');
+                musicIcon.classList.add('bi-play-fill');
+                musicBtn.classList.remove('playing');
+            } else {
+                music.play().then(() => {
+                    musicIcon.classList.remove('bi-play-fill');
+                    musicIcon.classList.add('bi-pause-fill');
+                    musicBtn.classList.add('playing');
+                }).catch(err => {
+                    console.log("Autoplay blocked or error: ", err);
+                    alert("Silakan klik interaksi di halaman dulu.");
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // --- 4. EFEK SALJU (CANVAS) ---
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        const particles = [];
+        const particleCount = 100; // Jumlah salju
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * -height; // Mulai di atas layar
+                this.speed = Math.random() * 1 + 0.5; // Kecepatan
+                this.size = Math.random() * 2 + 1; // Ukuran
+                this.opacity = Math.random() * 0.5 + 0.3;
+                this.drift = Math.random() * 1 - 0.5; // Gerakan kiri/kanan
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += this.drift;
+
+                // Reset jika keluar layar
+                if (this.y > height) {
+                    this.reset();
+                    this.y = 0;
+                }
+                if (this.x > width || this.x < 0) {
+                    this.reset();
+                    this.x = Math.random() * width; // Posisi X baru acak
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Inisialisasi Partikel
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+            // Sebar posisi awal agar tidak turun bersamaan
+            particles[i].y = Math.random() * height; 
+        }
+
+        function animateSnow() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animateSnow);
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        });
+
+        // Mulai animasi
+        animateSnow();
+
+    </script>
+</body>
+</html>
